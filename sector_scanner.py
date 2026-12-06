@@ -135,7 +135,7 @@ def analyze():
 
     df["emerging"] = df.apply(emerging, axis=1)
     df["score"] = df.apply(score, axis=1)
-    df["verdict"] = np.where(df.score >= 70, "TRADE", np.where(df.score >= 50, "WATCH", "AVOID"))
+    df["verdict"] = np.where((df.score >= 70) & (df.rs_3m > 0), "TRADE", np.where(df.score >= 50, "WATCH", "AVOID"))
     return df.drop(columns=["rs_blend", "rs_rank"]).sort_values("score", ascending=False).reset_index(drop=True)
 
 
